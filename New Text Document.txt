@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sebika ✨</title>
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --bg: #fff0f3;
+            --text: #590d22;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.15);
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .heart {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            animation: bounce 1.5s infinite;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: #666;
+        }
+
+        .itinerary {
+            background: var(--bg);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .itinerary-title {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .item {
+            margin: 8px 0;
+            font-size: 0.95rem;
+        }
+
+        /* Flexbox for steady, reliable buttons */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            min-height: 60px;
+            align-items: center;
+            position: relative;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #yesBtn {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.05);
+            background-color: #ff2a51;
+        }
+
+        #noBtn {
+            background-color: #e0e0e0;
+            color: #555;
+        }
+
+        #success {
+            display: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2a9d8f;
+            margin-top: 15px;
+            animation: pop 0.4s ease-out forwards;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="heart">❤️</div>
+        <h1>Hey ANISHA!</h1>
+        <p>Will you go out on a date with me?</p>
+
+        <div class="itinerary">
+            <div class="itinerary-title">The Plan:</div>
+            <div class="item">⏰ <b>5:00 pm</b> - Pickup  </div>
+            <div class="item"> ☕<b>5:30  PM</b> - coffe & Talks</div>
+            <div class="item">🍦 <b>6:00 PM</b> - Dessert Walk</div>
+        </div>
+
+        <div class="btn-group" id="actions">
+            <button class="btn" id="yesBtn" onclick="saidYes()">Yes!</button>
+            <button class="btn" id="noBtn" onmouseover="evade()" onclick="evade()">No</button>
+        </div>
+
+        <div id="success">
+            🎉 Yay! It's a date, ANISHA !
+            🥰 See you soon!
+        </div>
+    </div>
+
+    <script>
+        // If she clicks "Yes"
+        function saidYes() {
+            document.getElementById('actions').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+        }
+
+        // Reliable evasion logic: Swaps positions or jumps out of the way seamlessly
+        let state = 0;
+        function evade() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            const group = document.getElementById('actions');
+            
+            if (state === 0) {
+                // Swap the button order inside the flexbox
+                group.style.flexDirection = 'row-reverse';
+                state = 1;
+            } else if (state === 1) {
+                // Make it hop up slightly
+                noBtn.style.transform = 'translateY(-40px)';
+                state = 2;
+            } else {
+                // Reset back to original configuration
+                group.style.flexDirection = 'row';
+                noBtn.style.transform = 'translateY(0)';
+                state = 0;
+            }
+        }
+    </script>
+</body>
+</html>
